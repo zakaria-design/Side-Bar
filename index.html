@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminLTE Modern</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            overflow-x: hidden;
+            background: #f5f5f5;
+        }
+
+        /*****************************
+         *     SIDEBAR FULL SIZE
+         *****************************/
+        #sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            background: #1e1e1e;
+            color: white;
+            padding-top: 35px; /* agar konten turun sejajar navbar */
+            padding-left: 15px;
+            padding-right: 15px;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+
+        /***** Sidebar Collapse *****/
+        #sidebar.collapsed {
+            width: 70px;
+        }
+
+        #sidebar.collapsed .hide-when-collapse {
+            display: none !important;
+        }
+
+        /* Hover */
+        #sidebar .nav-link:hover {
+            background: #ff9800 !important;
+            color: #fff !important;
+        }
+
+        /* Active normal mode */
+        #sidebar .nav-link.active {
+            background: #e65100 !important;
+            color: #fff !important;
+        }
+
+        /* Active collapse mode → hanya icon */
+        #sidebar.collapsed .nav-link.active {
+            background: transparent !important;
+            color: #ff9800 !important;
+        }
+
+        #sidebar.collapsed .nav-link.active i {
+            color: #ff9800 !important;
+        }
+
+        /*****************************
+         *          NAVBAR
+         *****************************/
+        .navbar-custom {
+            height: 60px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: calc(100% - 250px);
+            margin-left: 250px;
+            z-index: 2000;
+            transition: 0.3s;
+        }
+
+        /* Saat sidebar collapse */
+        #sidebar.collapsed ~ .navbar-custom {
+            margin-left: 70px;
+            width: calc(100% - 70px);
+        }
+
+        /*****************************
+         *        CONTENT WRAPPER
+         *****************************/
+        #content-wrapper {
+            margin-left: 250px;
+            padding: 90px 25px 25px 25px;
+            transition: 0.3s;
+        }
+
+        #sidebar.collapsed ~ .navbar-custom ~ #content-wrapper {
+            margin-left: 70px;
+        }
+
+        /*****************************
+         *         MOBILE MODE
+         *****************************/
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-100%);
+                top: 60px;
+                width: 250px;
+            }
+            #sidebar.show {
+                transform: translateX(0);
+            }
+
+            .navbar-custom {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            #content-wrapper {
+                margin-left: 0 !important;
+                padding-top: 90px;
+            }
+        }
+
+        .sidebar-photo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+        }
+
+        .navbar-photo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+
+    <div class="text-center mb-4">
+        <img src="img/pisang.jpg" class="sidebar-photo" alt="">
+        <h5 class="mt-2 hide-when-collapse">HPM</h5>
+    </div>
+
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link text-white d-flex align-items-center menu-link active" data-content="dashboard">
+                <i class='bx bx-home fs-4 me-2'></i>
+                <span class="hide-when-collapse">Dashboard</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white d-flex align-items-center menu-link" data-content="users">
+                <i class='bx bx-user fs-4 me-2'></i>
+                <span class="hide-when-collapse">Users</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white d-flex align-items-center menu-link" data-content="settings">
+                <i class='bx bx-cog fs-4 me-2'></i>
+                <span class="hide-when-collapse">Settings</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-custom d-flex justify-content-between align-items-center px-3">
+
+    <!-- Desktop collapse button -->
+    <button class="btn btn-dark d-none d-md-inline" id="toggleSidebar">
+        <i class='bx bx-menu'></i>
+    </button>
+
+    <!-- Mobile sidebar toggle -->
+    <button class="btn btn-dark d-md-none" id="toggleMobileSidebar">
+        <i class='bx bx-menu'></i>
+    </button>
+
+    <div class="dropdown">
+        <img src="img/pisang.jpg" class="navbar-photo dropdown-toggle" data-bs-toggle="dropdown">
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item">Profile</button></li>
+            <li><button class="dropdown-item text-danger">Logout</button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div id="content-wrapper">
+    <div id="content-area" class="bg-white p-4 rounded shadow-sm">
+        <h3>Dashboard</h3>
+        <p>Selamat datang di dashboard.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center py-3">
+    © 2025 Admin Panel — Built with Bootstrap 5
+</footer>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleSidebar = document.getElementById("toggleSidebar");
+    const toggleMobileSidebar = document.getElementById("toggleMobileSidebar");
+    const links = document.querySelectorAll(".menu-link");
+    const contentArea = document.getElementById("content-area");
+
+    toggleSidebar.addEventListener("click", () => {
+        sidebar.classList.toggle("collapsed");
+    });
+
+    toggleMobileSidebar.addEventListener("click", () => {
+        sidebar.classList.toggle("show");
+    });
+
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".menu-link").forEach(a => a.classList.remove("active"));
+            link.classList.add("active");
+
+            const page = link.dataset.content;
+
+            if (page === "dashboard") contentArea.innerHTML = "<h3>Dashboard</h3><p>Ini dashboard.</p>";
+            if (page === "users") contentArea.innerHTML = "<h3>Users</h3><p>Ini halaman users.</p>";
+            if (page === "settings") contentArea.innerHTML = "<h3>Settings</h3><p>Ini halaman settings.</p>";
+
+            if (window.innerWidth < 768) sidebar.classList.remove("show");
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
